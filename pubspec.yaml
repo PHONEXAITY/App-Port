@@ -59,6 +59,11 @@ flutter:
 
   assets:
     - images/robot_mascot.png
+    - images/logo 2.png
+    - images/robot.png
+    - images/robot_login.png
+    - images/robot_signup.png
+    - images/_Google.png
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg
