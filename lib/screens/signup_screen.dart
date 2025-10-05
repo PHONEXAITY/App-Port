@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'login_screen.dart';
 import '../widgets/social_button.dart';
+import 'main_navigation.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({Key? key}) : super(key: key);
@@ -371,10 +372,32 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   height: 56,
                   child: ElevatedButton(
                     onPressed: _emailError.isEmpty
-                        ? () {
-                            // Handle sign up
-                          }
-                        : null,
+                        ? () async {
+          // Validate
+                    if (_nameController.text.isEmpty) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Please enter your name'),
+                          backgroundColor: Color(0xFFE74C3C),
+                        ),
+                      );
+                      return;
+                    }
+                    
+                    // Simulate API call
+                    await Future.delayed(const Duration(seconds: 2));
+                    
+                    // Navigate to Dashboard
+                    if (mounted) {
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const MainNavigation(),
+                        ),
+                      );
+                    }
+                  }
+                : null,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFF5DBFBB),
                       disabledBackgroundColor: const Color(0xFFBDC3C7),
